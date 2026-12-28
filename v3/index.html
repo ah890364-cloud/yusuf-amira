@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف وأميرة — دعوة زفاف</title>
+<meta name="theme-color" content="#0c1730">
+<meta name="description" content="يتشرف يوسف وأميرة بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="يوسف وأميرة — دعوة زفاف">
+<meta property="og:description" content="يتشرفان بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:image" content="https://ah890364-cloud.github.io/yusuf-amira/v3/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600&family=Cairo:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1526;
+    --navy2:#122140;
+    --navy3:#1a2c50;
+    --gold:#c8a662;
+    --gold-l:#e6cf97;
+    --white:#f5f7fc;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#070e1c}
+  body{font-family:'Cairo',system-ui,sans-serif;color:var(--white)}
+  #viewport{position:fixed;inset:0;display:grid;place-items:center;background:#070e1c}
+  #canvas{width:1080px;height:1350px;position:absolute;left:50%;top:50%;transform-origin:center center;overflow:hidden;transform:translate(-50%,-50%);
+    background:radial-gradient(120% 90% at 50% 0%,#1b2e52 0%,var(--navy2) 40%,var(--navy) 78%,#070f1e 100%);
+    box-shadow:0 40px 120px rgba(0,0,0,.6)}
+  #canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+    background-image:
+      repeating-linear-gradient(45deg,rgba(200,166,98,.5) 0 1px,transparent 1px 46px),
+      repeating-linear-gradient(-45deg,rgba(200,166,98,.5) 0 1px,transparent 1px 46px)}
+
+  /* ---------- invitation (revealed) ---------- */
+  .sheet{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:120px 110px;opacity:0;transform:scale(1.04);
+    transition:opacity .7s ease .3s,transform 1.3s cubic-bezier(.2,.8,.2,1) .3s}
+  body.opening .sheet{opacity:1;transform:scale(1)}
+  .frame{position:absolute;inset:66px;border:1px solid rgba(200,166,98,.55);pointer-events:none}
+  .frame:after{content:"";position:absolute;inset:11px;border:1px solid rgba(200,166,98,.25)}
+  .brk{position:absolute;width:96px;height:96px;pointer-events:none;color:var(--gold)}
+  .brk:before,.brk:after{content:"";position:absolute;background:currentColor}
+  .brk:before{width:100%;height:2px}
+  .brk:after{height:100%;width:2px}
+  .brk.tl{top:44px;left:44px}.brk.tl:before{top:0;left:0}.brk.tl:after{top:0;left:0}
+  .brk.tr{top:44px;right:44px}.brk.tr:before{top:0;right:0}.brk.tr:after{top:0;right:0}
+  .brk.bl{bottom:44px;left:44px}.brk.bl:before{bottom:0;left:0}.brk.bl:after{bottom:0;left:0}
+  .brk.br{bottom:44px;right:44px}.brk.br:before{bottom:0;right:0}.brk.br:after{bottom:0;right:0}
+
+  .kicker{font-size:24px;letter-spacing:11px;color:var(--gold-l);font-weight:300;margin:0 0 8px}
+  .names{text-align:center;margin:0}
+  .nm{font-family:'Reem Kufi',sans-serif;font-weight:500;font-size:136px;line-height:1.36;color:var(--white);
+    letter-spacing:2px;margin:0;text-shadow:0 0 42px rgba(200,166,98,.28)}
+  .nm.n1{padding:0 0 22px}
+  .nm.n2{padding:22px 0 0}
+  .amp{display:flex;align-items:center;justify-content:center;gap:18px;margin:0}
+  .amp i{display:block;width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .amp b{font-family:'Reem Kufi',sans-serif;font-size:40px;font-weight:400;color:var(--gold-l);line-height:1}
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:44px 0 0;color:var(--gold)}
+  .divider i{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .divider b{width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+  .body{margin:40px 0 0;text-align:center;font-size:34px;font-weight:300;line-height:1.95;color:#e8ecf6;letter-spacing:.4px}
+  .mono-small{margin:38px 0 0;font-family:'Reem Kufi',sans-serif;font-size:26px;letter-spacing:8px;color:rgba(230,207,151,.75)}
+
+  /* ---------- curtain panels ---------- */
+  .curtain{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .panel{position:absolute;top:0;left:0;width:50.2%;height:100%;overflow:hidden;
+    background:linear-gradient(180deg,#16274a 0%,var(--navy2) 45%,#0c1830 100%);
+    transition:left 1.15s cubic-bezier(.72,0,.24,1)}
+  .panel.r{left:49.8%}
+  .panel:before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:repeating-linear-gradient(90deg,rgba(200,166,98,.16) 0 1px,transparent 1px 34px)}
+  .panel:after{content:"";position:absolute;inset:22px;border:1px solid rgba(200,166,98,.35)}
+  .panel.l{border-left:2px solid rgba(200,166,98,.65);
+    box-shadow:inset -30px 0 60px rgba(0,0,0,.45), 14px 0 40px rgba(0,0,0,.35)}
+  .panel.r{border-right:2px solid rgba(200,166,98,.65);
+    box-shadow:inset 30px 0 60px rgba(0,0,0,.45), -14px 0 40px rgba(0,0,0,.35)}
+  body.opening .panel.l{left:-50.2%}
+  body.opening .panel.r{left:100%}
+
+  /* centre seal above the seam */
+  .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+    width:280px;height:280px;display:grid;place-items:center;
+    transition:opacity .4s ease .1s,transform .6s ease .1s}
+  .seal svg{position:absolute;inset:0;width:100%;height:100%;color:var(--gold-l)}
+  .seal .m{font-family:'Reem Kufi',sans-serif;font-size:62px;color:#fff;letter-spacing:2px;position:relative;z-index:2}
+  .cap-top{position:absolute;left:50%;top:176px;transform:translateX(-50%);z-index:4;white-space:nowrap;
+    font-size:25px;letter-spacing:11px;color:var(--gold-l);font-weight:300;transition:opacity .4s ease;
+    background:radial-gradient(closest-side,#13234a 55%,rgba(19,35,74,0));padding:20px 44px}
+  body.opening .cap-top{opacity:0}
+  body.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+
+  .hint{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:4;white-space:nowrap;
+    font-size:26px;color:rgba(240,222,180,.95);letter-spacing:2px;font-weight:300;
+    transition:opacity .3s;animation:pulse 2.8s ease-in-out infinite}
+  .hint span{border-bottom:1px solid rgba(200,166,98,.5);padding-bottom:5px}
+  @keyframes pulse{0%,100%{opacity:.68}50%{opacity:1}}
+  body.opening .hint{opacity:0}
+
+  html.noanim *,html.noanim *:before,html.noanim *:after{transition:none!important;animation:none!important}
+  @media (prefers-reduced-motion:reduce){
+    .panel{transition:transform .45s linear!important}
+    .sheet{transition:opacity .3s linear!important}
+    .hint{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <div class="sheet">
+      <div class="frame"></div>
+      <div class="brk tl"></div><div class="brk tr"></div><div class="brk bl"></div><div class="brk br"></div>
+      <div class="kicker">دعوة زفاف</div>
+      <div class="names">
+        <div class="nm n1">يوسف</div>
+        <div class="amp"><i></i><b>و</b><i></i></div>
+        <div class="nm n2">أميرة</div>
+      </div>
+      <div class="divider"><i></i><b></b><i></i></div>
+      <div class="body">يتشرفان بدعوتكم<br>لحضور حفل زفافهما</div>
+    </div>
+
+    <div class="curtain">
+      <div class="panel l"></div>
+      <div class="panel r"></div>
+    </div>
+
+    <div class="seal">
+      <svg viewBox="0 0 280 280" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M140 16l124 124-124 124L16 140z" stroke-opacity=".9"/>
+        <path d="M140 40l100 100-100 100L40 140z" stroke-opacity=".5"/>
+        <path d="M140 64l76 76-76 76-76-76z" stroke-opacity=".3"/>
+        <circle cx="140" cy="140" r="86" stroke-opacity=".25"/>
+        <circle cx="140" cy="10" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="140" cy="270" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="10" cy="140" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="270" cy="140" r="4" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="m">ي · أ</div>
+    </div>
+
+    <div class="cap-top">دعوة زفاف</div>
+
+    <div class="hint"><span>اسحب الستارة لتفتح الدعوة</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('canvas');
+  function fit(){
+    var s=Math.min(window.innerWidth/1080, window.innerHeight/1350);
+    canvas.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  fit();
+
+  var autoOpen=new URLSearchParams(location.search).get('state')==='open';
+  var opened=false;
+  function openInvite(){
+    if(opened) return; opened=true;
+    document.body.classList.add('opening');
+  }
+  function hardOpen(){
+    var all=document.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      all[i].style.setProperty('transition','none','important');
+      all[i].style.setProperty('animation','none','important');
+    }
+  }
+  if(autoOpen){
+    document.documentElement.classList.add('noanim');
+    hardOpen();
+    document.body.classList.add('opening','card-in','open');
+    opened=true;
+    setTimeout(hardOpen,60);
+  }else{
+    document.addEventListener('click',openInvite);
+    document.addEventListener('touchstart',openInvite,{passive:true});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}
+    });
+  }
+})();
+</script>
+</body>
+</html>
