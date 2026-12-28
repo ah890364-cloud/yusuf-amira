@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف وأميرة — دعوة زفاف</title>
+<meta name="theme-color" content="#0e1f19">
+<meta name="description" content="يتشرف يوسف وأميرة بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="يوسف وأميرة — دعوة زفاف">
+<meta property="og:description" content="يتشرفان بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:image" content="https://ah890364-cloud.github.io/yusuf-amira/v1/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7efdd;
+    --paper2:#efe3cb;
+    --gold:#b08d3f;
+    --gold-l:#d8b46a;
+    --gold-d:#8a6a25;
+    --emerald:#123a2e;
+    --ink:#4a3c1f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1a15}
+  body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink)}
+  #viewport{position:fixed;inset:0;display:grid;place-items:center;
+    background:radial-gradient(120% 90% at 50% 8%,#1c4b3b 0%,#123a2e 38%,#0b241c 78%,#071711 100%)}
+  #canvas{width:1080px;height:1350px;position:absolute;left:50%;top:50%;transform-origin:center center;overflow:hidden;transform:translate(-50%,-50%);
+    background:
+      radial-gradient(90% 60% at 50% 0%,#fffdf7 0%,var(--paper) 45%,var(--paper2) 100%);
+    box-shadow:0 40px 120px rgba(0,0,0,.55);}
+  /* subtle paper grain */
+  #canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      repeating-linear-gradient(115deg,rgba(160,130,70,.05) 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(65deg,rgba(160,130,70,.04) 0 1px,transparent 1px 5px);}
+
+  /* ---------- frame of the whole sheet ---------- */
+  .sheet-frame{position:absolute;inset:34px;border:2px solid var(--gold);pointer-events:none;z-index:2}
+  .sheet-frame:after{content:"";position:absolute;inset:9px;border:1px solid rgba(176,141,63,.45)}
+  .corner{position:absolute;width:150px;height:150px;color:var(--gold);z-index:2;pointer-events:none;opacity:.95}
+  .corner.tl{top:24px;left:24px}
+  .corner.tr{top:24px;right:24px;transform:scaleX(-1)}
+  .corner.bl{bottom:24px;left:24px;transform:scaleY(-1)}
+  .corner.br{bottom:24px;right:24px;transform:scale(-1,-1)}
+
+  /* ---------- envelope ---------- */
+  .env-wrap{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;
+    transition:opacity .55s ease .25s, transform .7s cubic-bezier(.3,.7,.2,1);}
+  .env{position:relative;width:660px;height:452px;perspective:1400px}
+  .env-shadow{position:absolute;left:50%;top:100%;width:760px;height:70px;margin-left:-380px;margin-top:-10px;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(30,50,35,.28),transparent 70%);filter:blur(6px)}
+  .cap{position:absolute;left:50%;bottom:calc(100% + 44px);transform:translateX(-50%);white-space:nowrap;
+    display:flex;align-items:center;gap:20px;color:var(--gold-d);font-size:26px;letter-spacing:6px}
+  .cap i{display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .env-back{position:absolute;inset:0;border-radius:10px;
+    background:linear-gradient(160deg,#f2e4c6,#e6d3ac 60%,#dcc59a);
+    box-shadow:0 26px 60px rgba(20,40,30,.32),inset 0 0 0 2px rgba(176,141,63,.6);}
+  .env-card-peek{position:absolute;left:34px;right:34px;top:26px;height:330px;border-radius:4px;
+    background:linear-gradient(180deg,#fffdf8,#f8f0dd);
+    box-shadow:0 0 0 1px rgba(176,141,63,.35);z-index:2}
+  .env-pocket{position:absolute;inset:0;z-index:3;border-radius:10px;
+    background:linear-gradient(165deg,#f4e8cd 0%,#ecdbb8 45%,#e2cda4 100%);
+    clip-path:polygon(0 0,0 100%,50% 58%,100% 100%,100% 0,50% 46%);
+    filter:drop-shadow(0 -2px 3px rgba(120,95,40,.18))}
+  .env-pocket:after{content:"";position:absolute;inset:0;
+    clip-path:polygon(0 0,0 100%,50% 58%,100% 100%,100% 0,50% 46%);
+    box-shadow:inset 0 0 0 2px rgba(176,141,63,.55)}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:250px;z-index:4;
+    transform-origin:top center;transform:rotateX(0deg);
+    transition:transform 1s cubic-bezier(.55,.06,.35,1),z-index 0s .5s;
+    background:linear-gradient(180deg,#fdf8ec 0%,#f6ead2 55%,#ead8b2 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:drop-shadow(0 6px 10px rgba(110,85,30,.28));}
+  .env-flap:after{content:"";position:absolute;inset:0;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    box-shadow:inset 0 0 0 2px rgba(176,141,63,.55)}
+  .seal{position:absolute;left:50%;top:196px;width:118px;height:118px;margin-left:-59px;z-index:6;
+    border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#e8cd8a,#c9a457 45%,#9c7a2e 100%);
+    box-shadow:0 8px 20px rgba(70,50,10,.35),inset 0 0 0 5px rgba(255,255,255,.18);
+    transition:opacity .35s ease,transform .45s ease;
+    font-family:'Amiri',serif;font-weight:700;color:#3c2c0c;font-size:34px;letter-spacing:-1px}
+  .seal:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(60,44,12,.45)}
+  .hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 40px);z-index:5;
+    font-size:27px;color:var(--gold-d);letter-spacing:1px;white-space:nowrap;
+    animation:pulse 2.6s ease-in-out infinite;transition:opacity .3s}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .hint span{display:inline-block;border-bottom:1px solid rgba(176,141,63,.5);padding-bottom:4px}
+
+  /* ---------- invitation card ---------- */
+  .card{position:absolute;left:50%;top:50%;width:840px;height:1180px;margin:-590px 0 0 -420px;z-index:3;
+    opacity:0;transform:translateY(150px) scale(.52);
+    transition:transform 1.15s cubic-bezier(.2,.85,.2,1),opacity .6s ease;
+    background:linear-gradient(170deg,#fffdf8 0%,#faf3e4 55%,#f4e9d2 100%);
+    box-shadow:0 30px 80px rgba(20,40,30,.32),inset 0 0 0 2px var(--gold);
+    padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .card:before{content:"";position:absolute;inset:16px;border:1px solid rgba(176,141,63,.5)}
+  .card:after{content:"";position:absolute;inset:24px;border:1px solid rgba(176,141,63,.22)}
+  .card > *{position:relative;z-index:2}
+  .card-orn{width:230px;height:44px;color:var(--gold);margin-bottom:6px}
+  .verse{font-family:'Amiri',serif;font-size:31px;line-height:2.05;text-align:center;color:#5b4a26;
+    padding:0 78px;margin:26px 0 0;font-weight:400}
+  .verse .q{color:var(--gold-d);font-size:38px;vertical-align:-6px;margin:0 6px}
+  .vsrc{font-size:19px;color:#8d7a4d;letter-spacing:.5px;margin-top:14px}
+  .rule{display:flex;align-items:center;gap:18px;margin:34px 0 10px;width:420px;justify-content:center}
+  .rule i{display:block;height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .rule b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:block}
+  .name{font-family:'Amiri',serif;font-weight:700;font-size:120px;line-height:1.42;color:var(--emerald);
+    letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .name.n1{padding:0 0 20px}
+  .name.n2{padding:20px 0 0}
+  .amp{display:flex;align-items:center;gap:16px;margin:0;color:var(--gold)}
+  .amp i{display:block;width:96px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .amp b{font-family:'Amiri',serif;font-size:40px;font-weight:400;color:var(--gold-d);line-height:1}
+  .invite{font-size:33px;font-weight:300;color:#3f3420;letter-spacing:.3px;margin-top:44px;text-align:center;padding:0 90px;line-height:1.85}
+  .card-orn.bottom{transform:rotate(180deg);margin:34px 0 0}
+
+  /* ---------- states ---------- */
+  body.opening .env-flap{transform:rotateX(-176deg);z-index:1}
+  body.opening .seal{opacity:0;transform:translateY(-8px) scale(.7)}
+  body.opening .hint{opacity:0}
+  body.card-in .card{opacity:1;transform:translateY(0) scale(1)}
+  body.card-in .env-wrap{opacity:0;transform:translate(-50%,-50%) scale(.9)}
+  body.open #viewport{background:radial-gradient(120% 90% at 50% 8%,#1c4b3b 0%,#123a2e 40%,#0a2018 80%,#071711 100%)}
+
+  html.noanim *,html.noanim *:before,html.noanim *:after{transition:none!important;animation:none!important}
+  @media (prefers-reduced-motion:reduce){
+    .env-flap{transition:transform .35s linear!important}
+    .card{transition:opacity .35s linear!important}
+    .hint{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="orn-corner" viewBox="0 0 150 150">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 146V62C4 30 30 4 62 4h84"/>
+          <path d="M20 146V66C20 40 40 20 66 20h80" stroke-opacity=".6"/>
+          <path d="M36 146V70C36 50 50 36 70 36h76" stroke-opacity=".3"/>
+          <path d="M62 62c20 0 34 14 34 34" stroke-opacity=".7"/>
+          <path d="M62 62c0 20 14 34 34 34" stroke-opacity=".32"/>
+        </g>
+        <circle cx="62" cy="62" r="3.2" fill="currentColor"/>
+        <path d="M98 62l7 7-7 7-7-7z" fill="currentColor" opacity=".75"/>
+      </symbol>
+      <symbol id="orn-divider" viewBox="0 0 230 44">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 22h58"/><path d="M168 22h58"/>
+          <path d="M62 22c8-12 22-12 30 0-8 12-22 12-30 0z"/>
+          <path d="M168 22c-8-12-22-12-30 0 8 12 22 12 30 0z"/>
+          <path d="M100 22h14"/><path d="M116 22h14"/>
+        </g>
+        <path d="M115 10l7 12-7 12-7-12z" fill="currentColor"/>
+        <circle cx="92" cy="22" r="2.6" fill="currentColor"/>
+        <circle cx="138" cy="22" r="2.6" fill="currentColor"/>
+      </symbol>
+    </svg>
+
+    <div class="sheet-frame"></div>
+    <svg class="corner tl"><use href="#orn-corner"/></svg>
+    <svg class="corner tr"><use href="#orn-corner"/></svg>
+    <svg class="corner bl"><use href="#orn-corner"/></svg>
+    <svg class="corner br"><use href="#orn-corner"/></svg>
+
+    <div class="env-wrap" id="envWrap">
+      <div class="cap"><i></i>دعوة زفاف<i></i></div>
+      <div class="env-shadow"></div>
+      <div class="env">
+        <div class="env-back"></div>
+        <div class="env-card-peek"></div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="seal">ي · أ</div>
+      </div>
+      <div class="hint"><span>اضغط لتفتح الدعوة</span></div>
+    </div>
+
+    <div class="card" id="card">
+      <svg class="card-orn"><use href="#orn-divider"/></svg>
+      <p class="verse"><span class="q">﴿</span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ<span class="q">﴾</span></p>
+      <div class="vsrc">سورة الروم · الآية ٢١</div>
+      <div class="rule"><i></i><b></b><i></i></div>
+      <div class="name n1">يوسف</div>
+      <div class="amp"><i></i><b>و</b><i></i></div>
+      <div class="name n2">أميرة</div>
+      <div class="invite">يتشرفان بدعوتكم<br>لحضور حفل زفافهما</div>
+      <svg class="card-orn bottom"><use href="#orn-divider"/></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var canvas=document.getElementById('canvas');
+  function fit(){
+    var s=Math.min(window.innerWidth/1080, window.innerHeight/1350);
+    canvas.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  fit();
+
+  var params=new URLSearchParams(location.search);
+  var autoOpen=params.get('state')==='open';
+  var opened=false;
+
+  function openInvite(){
+    if(opened) return; opened=true;
+    document.body.classList.add('opening');
+    setTimeout(function(){document.body.classList.add('card-in');},620);
+    setTimeout(function(){document.body.classList.add('open');},1100);
+  }
+
+  function hardOpen(){
+    var all=document.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      all[i].style.setProperty('transition','none','important');
+      all[i].style.setProperty('animation','none','important');
+    }
+  }
+  if(autoOpen){
+    document.documentElement.classList.add('noanim');
+    hardOpen();
+    document.body.classList.add('opening','card-in','open');
+    opened=true;
+    setTimeout(hardOpen,60);
+  }else{
+    document.addEventListener('click',function(e){ openInvite(); });
+    document.addEventListener('touchstart',function(){ openInvite(); },{passive:true});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openInvite(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
