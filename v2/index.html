@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف وأميرة — دعوة زفاف</title>
+<meta name="theme-color" content="#f7e7e3">
+<meta name="description" content="يتشرف يوسف وأميرة بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="يوسف وأميرة — دعوة زفاف">
+<meta property="og:description" content="يتشرفان بدعوتكم لحضور حفل زفافهما.">
+<meta property="og:image" content="https://ah890364-cloud.github.io/yusuf-amira/v2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#fbf2ef;
+    --blush2:#f4e2dd;
+    --rose:#d9a8a0;
+    --rose-d:#c08e86;
+    --rose-dd:#a9706a;
+    --gold:#c2a05c;
+    --gold-l:#e2c68d;
+    --ink:#6d4a45;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#efd9d4}
+  body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink)}
+  #viewport{position:fixed;inset:0;display:grid;place-items:center;
+    background:radial-gradient(110% 80% at 50% 0%,#fdf4f1 0%,#f3e0db 45%,#e7ccc6 100%)}
+  #canvas{width:1080px;height:1350px;position:absolute;left:50%;top:50%;transform-origin:center center;overflow:hidden;transform:translate(-50%,-50%);
+    background:radial-gradient(95% 65% at 50% 12%,#fffdfc 0%,var(--blush) 40%,var(--blush2) 100%);
+    box-shadow:0 40px 120px rgba(120,70,65,.28)}
+  #canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:
+      repeating-linear-gradient(100deg,rgba(190,140,130,.05) 0 1px,transparent 1px 5px),
+      repeating-linear-gradient(70deg,rgba(190,140,130,.04) 0 1px,transparent 1px 6px)}
+
+  /* ---------- open invitation underneath ---------- */
+  .sheet{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;
+    padding:118px 96px 96px;opacity:0;transform:scale(1.035);
+    transition:opacity .7s ease .35s, transform 1.2s cubic-bezier(.2,.8,.2,1) .35s}
+  body.opening .sheet{opacity:1;transform:scale(1)}
+  .hair{display:flex;align-items:center;gap:22px;width:100%;justify-content:center;color:var(--gold)}
+  .hair i{display:block;height:1px;flex:1;max-width:240px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hair b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+  .kicker{font-size:25px;letter-spacing:10px;color:var(--rose-dd);margin:26px 0 0;font-weight:400}
+  .spacer{flex:1}
+  .names{text-align:center;margin:0}
+  .nm{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:148px;line-height:1.28;color:var(--rose-dd);
+    margin:0;letter-spacing:0}
+  .nm.n1{padding:0 0 24px}
+  .nm.n2{padding:24px 0 0}
+  .amp{display:flex;align-items:center;gap:20px;justify-content:center;margin:0}
+  .amp i{display:block;width:84px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .amp b{font-family:'Aref Ruqaa',serif;font-size:46px;color:var(--gold);line-height:1}
+  .body{margin:56px 0 0;text-align:center;font-size:35px;font-weight:300;line-height:1.9;color:var(--ink)}
+  .flourish{color:var(--gold);margin:44px 0 0;width:260px;height:40px}
+  .date-note{display:none}
+
+  /* ---------- folded card (doors) ---------- */
+  .doors{position:absolute;left:150px;top:130px;width:780px;height:1090px;z-index:3;perspective:2400px}
+  .door{position:absolute;top:0;height:100%;width:50%;overflow:hidden;
+    background:linear-gradient(150deg,#e3b7af 0%,var(--rose) 45%,#c99790 100%);
+    transition:transform 1.35s cubic-bezier(.62,.02,.36,1);
+    box-shadow:0 30px 70px rgba(120,70,65,.28)}
+  .door.l{left:0;transform-origin:left center;border-left:1px solid rgba(255,255,255,.35)}
+  .door.r{right:0;transform-origin:right center;border-right:1px solid rgba(255,255,255,.35)}
+  .door:before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,252,248,.55)}
+  .door:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(255,255,255,.16),transparent 30%,rgba(120,60,55,.12))}
+  .door.l:after{background:linear-gradient(270deg,rgba(255,255,255,.14),transparent 35%,rgba(120,60,55,.14))}
+  body.opening .door.l{transform:rotateY(-104deg)}
+  body.opening .door.r{transform:rotateY(104deg)}
+
+  /* centre medallion sitting on the fold */
+  .medal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:300px;height:300px;
+    display:grid;place-items:center;transition:opacity .45s ease,transform .55s ease}
+  .medal svg{position:absolute;inset:0;width:100%;height:100%;color:var(--gold-l)}
+  .medal .minner{position:relative;z-index:2;text-align:center;transform:translateY(-4px)}
+  .medal .mono{font-family:'Aref Ruqaa',serif;font-size:66px;color:#fffaf7;letter-spacing:2px;
+    text-shadow:0 2px 10px rgba(140,80,70,.45);line-height:1.1}
+  .medal .sub{position:absolute;left:0;right:0;top:calc(100% + 10px);font-size:22px;letter-spacing:7px;color:#fff4f0;opacity:.95}
+  body.opening .medal{opacity:0;transform:translate(-50%,-50%) scale(.82)}
+
+  .hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:4;white-space:nowrap;
+    font-size:27px;color:var(--rose-dd);letter-spacing:1px;transition:opacity .3s;
+    animation:pulse 2.6s ease-in-out infinite}
+  .hint span{border-bottom:1px solid rgba(192,142,134,.55);padding-bottom:5px}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+  body.opening .hint{opacity:0}
+
+  html.noanim *,html.noanim *:before,html.noanim *:after{transition:none!important;animation:none!important}
+  @media (prefers-reduced-motion:reduce){
+    .door{transition:transform .5s linear!important}
+    .sheet{transition:opacity .3s linear!important}
+    .hint{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="sprig" viewBox="0 0 260 40">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M6 20h74"/><path d="M180 20h74"/>
+          <path d="M80 20c10-14 26-14 34 0-8 14-24 14-34 0z"/>
+          <path d="M180 20c-10-14-26-14-34 0 8 14 24 14 34 0z"/>
+          <path d="M118 20h10"/><path d="M132 20h10"/>
+        </g>
+        <path d="M130 6l7 14-7 14-7-14z" fill="currentColor"/>
+      </symbol>
+    </svg>
+
+    <div class="sheet">
+      <div class="hair"><i></i><b></b><i></i></div>
+      <div class="kicker">دعوة زفاف</div>
+      <div class="spacer"></div>
+      <div class="names">
+        <div class="nm n1">يوسف</div>
+        <div class="amp"><i></i><b>و</b><i></i></div>
+        <div class="nm n2">أميرة</div>
+      </div>
+      <div class="body">يتشرفان بدعوتكم<br>لحضور حفل زفافهما</div>
+      <svg class="flourish"><use href="#sprig"/></svg>
+      <div class="spacer"></div>
+      <div class="hair"><i></i><b></b><i></i></div>
+    </div>
+
+    <div class="doors">
+      <div class="door l"></div>
+      <div class="door r"></div>
+    </div>
+
+    <div class="medal">
+      <svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M150 18l132 132-132 132L18 150z" stroke-opacity=".85"/>
+        <path d="M150 44l106 106-106 106L44 150z" stroke-opacity=".5"/>
+        <circle cx="150" cy="150" r="96" stroke-opacity=".35"/>
+        <circle cx="150" cy="12" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="150" cy="288" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="150" r="4" fill="currentColor" stroke="none"/>
+        <circle cx="288" cy="150" r="4" fill="currentColor" stroke="none"/>
+      </svg>
+      <div class="minner"><div class="mono">ي · أ</div><div class="sub">دعوة زفاف</div></div>
+    </div>
+
+    <div class="hint"><span>اضغط لتفتح الدعوة</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('canvas');
+  function fit(){
+    var s=Math.min(window.innerWidth/1080, window.innerHeight/1350);
+    canvas.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  fit();
+
+  var autoOpen=new URLSearchParams(location.search).get('state')==='open';
+  var opened=false;
+  function openInvite(){
+    if(opened) return; opened=true;
+    document.body.classList.add('opening');
+  }
+  function hardOpen(){
+    var all=document.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      all[i].style.setProperty('transition','none','important');
+      all[i].style.setProperty('animation','none','important');
+    }
+  }
+  if(autoOpen){
+    document.documentElement.classList.add('noanim');
+    hardOpen();
+    document.body.classList.add('opening','card-in','open');
+    opened=true;
+    setTimeout(hardOpen,60);
+  }else{
+    document.addEventListener('click',openInvite);
+    document.addEventListener('touchstart',openInvite,{passive:true});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}
+    });
+  }
+})();
+</script>
+</body>
+</html>
